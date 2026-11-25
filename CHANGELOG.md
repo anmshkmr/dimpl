@@ -1,5 +1,7 @@
 # Unreleased
 
+  * Support no_std with alloc; new default `std` feature, so `default-features = false` is no_std (breaking) #216
+  * Use a dimpl-owned `Instant`; `Output::Timeout` yields it, `.into()` for `std::time::Instant` (breaking) #216
   * Ignore stale plaintext handshakes after DTLS 1.3 connects #231
   * Stop reading a datagram after 4 of its records fail decryption #230
   * Ignore DTLS 1.2 handshake decryption failures #230
