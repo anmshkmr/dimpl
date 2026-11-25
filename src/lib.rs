@@ -227,11 +227,11 @@
 #![deny(missing_docs)]
 #![deny(missing_debug_implementations)]
 
+extern crate alloc;
 #[macro_use]
 extern crate log;
 
 use std::fmt;
-use std::sync::Arc;
 
 // Shared types used by both DTLS versions
 mod types;
@@ -254,6 +254,8 @@ mod time_tricks;
 
 mod instant;
 pub use instant::Instant;
+mod sync;
+pub use sync::Arc;
 
 pub(crate) mod buffer;
 mod window;

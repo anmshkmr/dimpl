@@ -76,6 +76,10 @@ x25519-dalek = { version = "3", default-features = false, features = ["getrandom
 # certificate generation
 rcgen = { version = "0.14.7", default-features = false, features = ["aws_lc_rs"], optional = true }
 
+# Arc for targets without atomic compare-and-swap (e.g. riscv32imc, thumbv6m).
+[target.'cfg(not(target_has_atomic = "ptr"))'.dependencies]
+portable-atomic-util = { version = "0.2", default-features = false, features = ["alloc"] }
+
 [dev-dependencies]
 openssl = { version = "0.10.80", features = ["vendored"] }
 libc = "0.2"

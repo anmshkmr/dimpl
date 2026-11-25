@@ -1,11 +1,11 @@
 use std::fmt;
 use std::panic::{RefUnwindSafe, UnwindSafe};
-use std::sync::Arc;
 use std::time::Duration;
 
 use crate::crypto::{CryptoProvider, SupportedDtls12CipherSuite};
 use crate::crypto::{SupportedDtls13CipherSuite, SupportedKxGroup};
 use crate::dtls12::message::Dtls12CipherSuite;
+use crate::sync::Arc;
 use crate::types::{Dtls13CipherSuite, NamedGroup};
 use crate::{ConfigError, Error, SecurityError, SrtpProfile};
 

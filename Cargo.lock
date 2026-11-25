@@ -574,6 +574,7 @@ dependencies = [
  "p256",
  "p384",
  "pkcs8",
+ "portable-atomic-util",
  "rand",
  "rcgen",
  "sec1",

@@ -1,5 +1,4 @@
 use std::mem;
-use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
 use super::queue::{QueueRx, QueueTx};
@@ -11,6 +10,7 @@ use crate::dtls12::incoming::{Incoming, Record, RecordHandler};
 use crate::dtls12::message::{Body, HashAlgorithm, Header, MessageType, ProtocolVersion, Sequence};
 use crate::dtls12::message::{ContentType, DTLSRecord, Dtls12CipherSuite, Handshake};
 use crate::error::bounded_error_len;
+use crate::sync::Arc;
 use crate::timer::{HandshakeTimers, Timeout, deadline};
 use crate::window::ReplayWindow;
 use crate::{Config, Error, InternalError, Output, SeededRng};
