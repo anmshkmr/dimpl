@@ -1,8 +1,8 @@
 use crate::buffer::Buf;
 use crate::types::Dtls13CipherSuite;
+use core::ops::Range;
 use nom::IResult;
 use nom::bytes::complete::take;
-use std::ops::Range;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Finished {

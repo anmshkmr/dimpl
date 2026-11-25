@@ -12,7 +12,9 @@
 //
 // This implementation is a Sans-IO DTLS client.
 
-use std::collections::VecDeque;
+use alloc::boxed::Box;
+use alloc::collections::VecDeque;
+use alloc::vec::Vec;
 
 use arrayvec::ArrayVec;
 use subtle::ConstantTimeEq;

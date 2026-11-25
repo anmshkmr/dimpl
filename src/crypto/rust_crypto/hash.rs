@@ -1,5 +1,7 @@
 //! Hash implementations using RustCrypto.
 
+use alloc::boxed::Box;
+
 use sha2::{Digest, Sha256, Sha384};
 
 use super::super::{HashContext, HashProvider};
@@ -12,8 +14,8 @@ enum RustCryptoHashContext {
     Sha384(Sha384),
 }
 
-impl std::fmt::Debug for RustCryptoHashContext {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for RustCryptoHashContext {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             RustCryptoHashContext::Sha256(_) => {
                 f.debug_tuple("RustCryptoHashContext::Sha256").finish()

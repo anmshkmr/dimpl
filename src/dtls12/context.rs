@@ -1,5 +1,8 @@
 //! DTLS 1.2 cryptographic context for a session.
 
+use alloc::boxed::Box;
+use alloc::vec::Vec;
+
 use arrayvec::ArrayVec;
 
 use crate::CryptoError;

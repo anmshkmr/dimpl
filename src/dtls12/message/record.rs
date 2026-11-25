@@ -2,8 +2,8 @@
 //!
 //! ContentType and Sequence are now in crate::types as they're shared between DTLS versions.
 
-use std::fmt;
-use std::ops::Range;
+use core::fmt;
+use core::ops::Range;
 
 use super::ProtocolVersion;
 use crate::buffer::Buf;

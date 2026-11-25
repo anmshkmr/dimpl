@@ -15,8 +15,8 @@ struct EcdhKeyExchange {
     public_key: Buf,
 }
 
-impl std::fmt::Debug for EcdhKeyExchange {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for EcdhKeyExchange {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.debug_struct("EcdhKeyExchange")
             .field("group", &self.group)
             .field("public_key_len", &self.public_key.len())

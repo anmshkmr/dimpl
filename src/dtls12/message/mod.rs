@@ -22,7 +22,7 @@ mod server_hello;
 mod server_key_exchange;
 mod wrapped;
 
-use std::fmt;
+use core::fmt;
 
 use arrayvec::ArrayVec;
 pub use certificate::Certificate;

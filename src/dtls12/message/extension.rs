@@ -1,7 +1,7 @@
 use crate::buffer::Buf;
 use arrayvec::ArrayVec;
+use core::{fmt, ops::Range};
 use nom::{IResult, bytes::complete::take, number::complete::be_u16};
-use std::{fmt, ops::Range};
 
 pub type ExtensionVec = ArrayVec<Extension, { ExtensionType::supported().len() }>;
 

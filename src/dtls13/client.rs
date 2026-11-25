@@ -19,7 +19,9 @@
 //
 // This implementation is a Sans-IO DTLS 1.3 client.
 
-use std::collections::VecDeque;
+use alloc::boxed::Box;
+use alloc::collections::VecDeque;
+use alloc::vec::Vec;
 
 use arrayvec::ArrayVec;
 use subtle::ConstantTimeEq;
@@ -1192,8 +1194,8 @@ fn handshake_create_client_hello(
     engine: &mut Engine,
     random: Random,
     kx_group: NamedGroup,
-    pub_key_range: std::ops::Range<usize>,
-    cookie_range: Option<std::ops::Range<usize>>,
+    pub_key_range: core::ops::Range<usize>,
+    cookie_range: Option<core::ops::Range<usize>>,
     extension_data: &Buf,
 ) -> Result<(), Error> {
     let legacy_version = ProtocolVersion::DTLS1_2;

@@ -4,9 +4,9 @@
 //! compute fingerprints, and format them for display.
 
 use aws_lc_rs::digest;
+use core::fmt;
 use rand::random;
 use rcgen::{CertificateParams, DistinguishedName, DnType, IsCa, KeyPair, PKCS_ECDSA_P256_SHA256};
-use std::fmt;
 
 /// Certificate utility error types
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -29,7 +29,7 @@ impl fmt::Display for CertificateError {
     }
 }
 
-impl std::error::Error for CertificateError {}
+impl core::error::Error for CertificateError {}
 
 pub use crate::DtlsCertificate;
 

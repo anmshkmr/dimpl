@@ -3,6 +3,8 @@
 //! Shared by both aws-lc-rs and rust-crypto backends since aws-lc-rs
 //! does not expose CCM in its high-level API.
 
+use alloc::boxed::Box;
+
 use ccm::aead::AeadInOut;
 use ccm::aead::KeyInit;
 use ccm::consts::{U8, U12};
@@ -20,8 +22,8 @@ pub struct AesCcm8Cipher {
     cipher: Box<Aes128Ccm8>,
 }
 
-impl std::fmt::Debug for AesCcm8Cipher {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for AesCcm8Cipher {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.debug_struct("AesCcm8Cipher").finish_non_exhaustive()
     }
 }

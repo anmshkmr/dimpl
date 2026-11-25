@@ -1,5 +1,7 @@
 //! Key exchange group implementations using RustCrypto.
 
+use alloc::boxed::Box;
+
 use p256::{PublicKey as P256PublicKey, ecdh::EphemeralSecret, elliptic_curve::Generate};
 use p384::{PublicKey as P384PublicKey, ecdh::EphemeralSecret as P384EphemeralSecret};
 
@@ -24,8 +26,8 @@ enum EcdhKeyExchange {
     },
 }
 
-impl std::fmt::Debug for EcdhKeyExchange {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for EcdhKeyExchange {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             EcdhKeyExchange::X25519 { public_key, .. } => f
                 .debug_struct("EcdhKeyExchange::X25519")

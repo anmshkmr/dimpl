@@ -1,6 +1,7 @@
-use std::fmt;
-use std::ops::Deref;
-use std::sync::atomic::{AtomicBool, Ordering};
+use alloc::boxed::Box;
+use core::fmt;
+use core::ops::Deref;
+use core::sync::atomic::{AtomicBool, Ordering};
 
 use arrayvec::ArrayVec;
 use nom::error::ErrorKind;
@@ -492,7 +493,7 @@ Given the above, an unwind cannot leave Incoming in a state where broken
 invariants are later observed across a catch_unwind boundary. Marking Incoming
 as UnwindSafe is a sound assertion and clarifies behavior for callers.
 */
-impl std::panic::UnwindSafe for Incoming {}
+impl core::panic::UnwindSafe for Incoming {}
 
 #[cfg(test)]
 mod tests {

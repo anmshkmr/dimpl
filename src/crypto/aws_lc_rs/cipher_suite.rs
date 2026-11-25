@@ -18,8 +18,8 @@ struct AesGcm {
     key: LessSafeKey,
 }
 
-impl std::fmt::Debug for AesGcm {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for AesGcm {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.debug_struct("AesGcm").finish_non_exhaustive()
     }
 }
@@ -94,8 +94,8 @@ struct ChaCha20Poly1305Cipher {
     key: LessSafeKey,
 }
 
-impl std::fmt::Debug for ChaCha20Poly1305Cipher {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for ChaCha20Poly1305Cipher {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.debug_struct("ChaCha20Poly1305Cipher")
             .finish_non_exhaustive()
     }

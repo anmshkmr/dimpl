@@ -22,6 +22,14 @@ impl SeededRng {
     /// If `seed` is `None`, it will use the thread-local random generator.
     pub fn new(seed: Option<u64>) -> Self {
         let inner = seed.map(StdRng::seed_from_u64);
+        // Without std there is no thread-local RNG: seed one from the system
+        // RNG (getrandom; on bare metal, the program's custom backend).
+        #[cfg(not(feature = "std"))]
+        let inner = inner.or_else(|| {
+            let mut sys = rand::rngs::SysRng;
+            // unwrap: no randomness at all is not something we can work around.
+            Some(StdRng::try_from_rng(&mut sys).expect("system RNG failed"))
+        });
         Self { inner }
     }
 
@@ -32,13 +40,16 @@ impl SeededRng {
     {
         match self.inner.as_mut() {
             Some(rng) => rng.random(),
+            #[cfg(feature = "std")]
             None => rand::random(),
+            #[cfg(not(feature = "std"))]
+            None => unreachable!("seeded in `new`"),
         }
     }
 }
 
-impl std::fmt::Debug for SeededRng {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for SeededRng {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         let is_seeded = self.inner.is_some();
         f.debug_struct("SeededRng")
             .field("seeded", &is_seeded)

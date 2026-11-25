@@ -3,8 +3,8 @@
 //! These types represent cryptographic primitives and protocol elements
 //! that are common across DTLS versions.
 
-use std::cmp::Ordering;
-use std::fmt;
+use core::cmp::Ordering;
+use core::fmt;
 
 use arrayvec::ArrayVec;
 use nom::IResult;
@@ -14,6 +14,7 @@ use nom::number::complete::{be_u8, be_u16};
 use crate::Instant;
 use crate::SeededRng;
 use crate::buffer::Buf;
+#[cfg(feature = "std")]
 use crate::time_tricks::InstantExt;
 
 pub type NamedGroupVec = ArrayVec<NamedGroup, { NamedGroup::supported().len() }>;
@@ -46,10 +47,17 @@ impl Random {
 
     /// Timestamp in first 4 bytes (DTLS 1.2 style).
     pub fn new_with_time(now: Instant, rng: &mut SeededRng) -> Self {
-        // This is valid until year 2106, at which point I will be beyond caring.
-        // Without a usable wall clock: random, as RFC 8446 (Appendix D)
-        // recommends for these bytes anyway.
-        let gmt_unix_time = match now.to_unix_duration() {
+        // Without a usable wall clock (or without std): random, as RFC 8446
+        // (Appendix D) recommends for these bytes anyway.
+        #[cfg(feature = "std")]
+        let unix_time = now.to_unix_duration();
+        #[cfg(not(feature = "std"))]
+        let unix_time: Option<core::time::Duration> = {
+            let _ = now;
+            None
+        };
+        let gmt_unix_time = match unix_time {
+            // This is valid until year 2106, at which point I will be beyond caring.
             Some(d) => d.as_secs() as u32,
             None => rng.random(),
         };

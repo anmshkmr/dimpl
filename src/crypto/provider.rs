@@ -142,8 +142,10 @@
 //! All provider traits require `Send + Sync + UnwindSafe + RefUnwindSafe` to ensure
 //! safe usage across threads and panic boundaries.
 
-use std::fmt::Debug;
-use std::panic::{RefUnwindSafe, UnwindSafe};
+use alloc::boxed::Box;
+use core::fmt::Debug;
+use core::panic::{RefUnwindSafe, UnwindSafe};
+#[cfg(feature = "std")]
 use std::sync::OnceLock;
 
 #[cfg(feature = "_crypto-common")]
@@ -573,7 +575,13 @@ pub struct CryptoProvider {
 /// Static storage for the default crypto provider.
 ///
 /// This is set by `install_default()` and retrieved by `get_default()`.
+#[cfg(feature = "std")]
 static DEFAULT: OnceLock<CryptoProvider> = OnceLock::new();
+
+/// Without std: set once, under a critical section.
+#[cfg(all(not(feature = "std"), feature = "critical-section"))]
+static DEFAULT: critical_section::Mutex<core::cell::Cell<Option<&'static CryptoProvider>>> =
+    critical_section::Mutex::new(core::cell::Cell::new(None));
 
 impl CryptoProvider {
     /// Install a default crypto provider for the process.
@@ -586,6 +594,9 @@ impl CryptoProvider {
     /// # Panics
     ///
     /// Panics if called more than once. The default provider can only be set once per process.
+    ///
+    /// Without the `std` feature, this needs the `critical-section` feature (and a
+    /// `critical-section` implementation from the program).
     ///
     /// # Example
     ///
@@ -600,16 +611,29 @@ impl CryptoProvider {
     /// # #[cfg(not(feature = "aws-lc-rs"))]
     /// # fn main() {}
     /// ```
+    #[cfg(any(feature = "std", feature = "critical-section"))]
     pub fn install_default(provider: CryptoProvider) {
+        #[cfg(feature = "std")]
         DEFAULT
             .set(provider)
             .expect("CryptoProvider::install_default() called more than once");
+
+        #[cfg(not(feature = "std"))]
+        critical_section::with(|cs| {
+            let cell = DEFAULT.borrow(cs);
+            assert!(
+                cell.get().is_none(),
+                "CryptoProvider::install_default() called more than once"
+            );
+            cell.set(Some(Box::leak(Box::new(provider))));
+        });
     }
 
     /// Get the default crypto provider, if one has been installed.
     ///
     /// Returns `Some(&provider)` if a default provider has been installed via
-    /// [`Self::install_default()`], or `None` if no default provider is available.
+    /// [`Self::install_default()`], or `None` if no default provider is available
+    /// (always `None` without the `std` and `critical-section` features).
     ///
     /// This method does not panic. Use [`Config::builder()`](crate::Config::builder) which will handle
     /// the fallback logic automatically.
@@ -624,7 +648,14 @@ impl CryptoProvider {
     /// }
     /// ```
     pub fn get_default() -> Option<&'static CryptoProvider> {
-        DEFAULT.get()
+        #[cfg(feature = "std")]
+        return DEFAULT.get();
+
+        #[cfg(all(not(feature = "std"), feature = "critical-section"))]
+        return critical_section::with(|cs| DEFAULT.borrow(cs).get());
+
+        #[cfg(not(any(feature = "std", feature = "critical-section")))]
+        None
     }
 }
 

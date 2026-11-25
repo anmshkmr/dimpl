@@ -1,12 +1,12 @@
 use super::Asn1Cert;
 use crate::buffer::Buf;
 use arrayvec::ArrayVec;
+use core::ops::Range;
 use nom::Err;
 use nom::IResult;
 use nom::bytes::complete::take;
 use nom::error::{Error, ErrorKind};
 use nom::number::complete::{be_u8, be_u16, be_u24};
-use std::ops::Range;
 
 /// TLS 1.3 CertificateEntry (RFC 8446 Section 4.4.2).
 #[derive(Debug, PartialEq, Eq)]

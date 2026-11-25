@@ -1,5 +1,6 @@
 //! SRTP keying material types and profiles used by DTLS-SRTP.
-use std::ops::Deref;
+use alloc::vec::Vec;
+use core::ops::Deref;
 
 /// Keying material used as master key for SRTP.
 pub struct KeyingMaterial(Vec<u8>);
@@ -19,8 +20,8 @@ impl Deref for KeyingMaterial {
     }
 }
 
-impl std::fmt::Debug for KeyingMaterial {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for KeyingMaterial {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         write!(f, "KeyingMaterial")
     }
 }
@@ -60,8 +61,8 @@ impl SrtpProfile {
     }
 }
 
-impl std::fmt::Display for SrtpProfile {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Display for SrtpProfile {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             SrtpProfile::AES128_CM_SHA1_80 => write!(f, "SRTP_AES128_CM_SHA1_80"),
             SrtpProfile::AEAD_AES_128_GCM => write!(f, "SRTP_AEAD_AES_128_GCM"),

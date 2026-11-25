@@ -1,6 +1,6 @@
 //! Public error type returned by the high-level DTLS API.
 
-use std::fmt;
+use core::fmt;
 
 use crate::SrtpProfile;
 use crate::dtls12::message::Dtls12CipherSuite;
@@ -758,7 +758,7 @@ impl From<ConfigError> for Error {
     }
 }
 
-impl std::error::Error for Error {}
+impl core::error::Error for Error {}
 
 impl fmt::Display for InternalError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

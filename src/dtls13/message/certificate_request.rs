@@ -1,4 +1,4 @@
-use std::ops::Range;
+use core::ops::Range;
 
 use nom::bytes::complete::take;
 use nom::error::{Error, ErrorKind};
