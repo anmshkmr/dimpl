@@ -1,6 +1,5 @@
 use core::time::Duration;
 use std::mem;
-use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
 use arrayvec::ArrayVec;
@@ -26,6 +25,7 @@ use crate::dtls13::message::Header;
 use crate::dtls13::message::KeyUpdateRequest;
 use crate::dtls13::message::MessageType;
 use crate::dtls13::message::Sequence;
+use crate::sync::Arc;
 use crate::timer::{HandshakeTimers, Timeout, deadline};
 use crate::types::{HashAlgorithm, Random};
 use crate::window::ReplayWindow;

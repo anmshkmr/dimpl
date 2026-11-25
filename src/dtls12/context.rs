@@ -1,7 +1,5 @@
 //! DTLS 1.2 cryptographic context for a session.
 
-use std::sync::Arc;
-
 use arrayvec::ArrayVec;
 
 use crate::CryptoError;
@@ -13,6 +11,7 @@ use crate::dtls12::message::DigitallySigned;
 use crate::dtls12::message::{Asn1Cert, Certificate};
 use crate::dtls12::message::{CurveType, Dtls12CipherSuite, HashAlgorithm};
 use crate::dtls12::message::{NamedGroup, SignatureAlgorithm};
+use crate::sync::Arc;
 
 /// DTLS 1.2 crypto context holding negotiated keys and ciphers for a session.
 pub struct CryptoContext {

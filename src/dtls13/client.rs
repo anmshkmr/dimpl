@@ -175,7 +175,7 @@ impl Client {
     /// enqueued for output.
     pub(crate) fn new_from_hybrid(
         mut hybrid: HybridClientHello,
-        config: std::sync::Arc<crate::Config>,
+        config: crate::sync::Arc<crate::Config>,
         certificate: crate::DtlsCertificate,
         now: Instant,
         timers: HandshakeTimers,

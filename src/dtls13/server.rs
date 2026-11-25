@@ -25,7 +25,6 @@
 // This implementation is a Sans-IO DTLS 1.3 server.
 
 use std::collections::VecDeque;
-use std::sync::Arc;
 
 use arrayvec::ArrayVec;
 use subtle::ConstantTimeEq;
@@ -64,6 +63,7 @@ use crate::dtls13::message::SignatureScheme;
 use crate::dtls13::message::SupportedVersionsServerHello;
 use crate::dtls13::message::UseSrtpExtension;
 use crate::dtls13::message::parse_cookie_extension;
+use crate::sync::Arc;
 use crate::timer::Timeout;
 use crate::{Config, DtlsCertificate, Error, InternalError, Output};
 

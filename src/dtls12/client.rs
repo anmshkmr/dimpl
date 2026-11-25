@@ -131,7 +131,7 @@ impl Client {
     /// clears the transcript anyway, so the injected bytes are harmless.
     pub(crate) fn new_from_hybrid(
         hybrid: HybridClientHello,
-        config: std::sync::Arc<Config>,
+        config: crate::sync::Arc<Config>,
         certificate: DtlsCertificate,
         now: Instant,
         timers: HandshakeTimers,
