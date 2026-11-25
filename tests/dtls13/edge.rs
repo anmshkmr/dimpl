@@ -2222,7 +2222,7 @@ fn handshake_ack_gap_does_not_busy_loop() {
                 match client.poll_output(&mut buf) {
                     Output::Packet(p) => client_packets.push(p.to_vec()),
                     Output::Timeout(t) => {
-                        client_timeout = t;
+                        client_timeout = t.into();
                         break;
                     }
                     Output::Connected => connected = true,
@@ -2233,7 +2233,7 @@ fn handshake_ack_gap_does_not_busy_loop() {
                 match server.poll_output(&mut buf) {
                     Output::Packet(p) => server_packets.push(p.to_vec()),
                     Output::Timeout(t) => {
-                        server_timeout = t;
+                        server_timeout = t.into();
                         break;
                     }
                     _ => {}

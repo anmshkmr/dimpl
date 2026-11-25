@@ -48,7 +48,7 @@ pub fn drain_outputs(endpoint: &mut Dtls) -> DrainedOutputs {
             Output::ApplicationData(data) => result.app_data.push(data.to_vec()),
             Output::CloseNotify => result.close_notify = true,
             Output::Timeout(t) => {
-                result.timeout = Some(t);
+                result.timeout = Some(t.into());
                 break;
             }
             _ => {}

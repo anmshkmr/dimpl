@@ -20,11 +20,11 @@
 // This implementation is a Sans-IO DTLS 1.3 client.
 
 use std::collections::VecDeque;
-use std::time::Instant;
 
 use arrayvec::ArrayVec;
 use subtle::ConstantTimeEq;
 
+use crate::Instant;
 use crate::auto::HybridClientHello;
 use crate::buffer::Buf;
 use crate::buffer::ToBuf;

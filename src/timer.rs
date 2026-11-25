@@ -1,5 +1,6 @@
-use std::time::{Duration, Instant};
+use core::time::Duration;
 
+use crate::Instant;
 use crate::{Config, SeededRng, TimeoutError};
 
 const JITTER_RANGE: f32 = 0.5;

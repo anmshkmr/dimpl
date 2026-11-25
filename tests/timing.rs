@@ -78,7 +78,7 @@ fn drain(endpoint: &mut Dtls) -> (Vec<Vec<u8>>, Instant) {
     for _ in 0..100 {
         match endpoint.poll_output(&mut buffer) {
             Output::Packet(packet) => packets.push(packet.to_vec()),
-            Output::Timeout(deadline) => return (packets, deadline),
+            Output::Timeout(deadline) => return (packets, deadline.into()),
             Output::BufferTooSmall { .. } => panic!("unexpected BufferTooSmall output"),
             _ => {}
         }

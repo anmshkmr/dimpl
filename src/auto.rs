@@ -24,10 +24,10 @@
 /// and falls back to DTLS 1.2 via [`Error::Dtls12Fallback`] if the
 /// reassembled ClientHello does not offer DTLS 1.3.
 use std::sync::Arc;
-use std::time::Instant;
 
 use arrayvec::ArrayVec;
 
+use crate::Instant;
 use crate::buffer::Buf;
 use crate::crypto::ActiveKeyExchange;
 use crate::dtls12::message::Cookie;
