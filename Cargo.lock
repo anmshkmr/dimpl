@@ -444,7 +444,6 @@ dependencies = [
  "fiat-crypto",
  "rustc_version",
  "subtle",
- "zeroize",
 ]
 
 [[package]]
@@ -636,7 +635,6 @@ dependencies = [
  "group",
  "hkdf",
  "hybrid-array",
- "pem-rfc7468",
  "pkcs8",
  "rand_core",
  "sec1",
@@ -1188,7 +1186,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5c9f42978c78a00e3d68f69fc03e57a234debae69da4020a4fb588fcdcd07b06"
 dependencies = [
  "elliptic-curve",
- "once_cell",
  "primefield",
  "serdect",
  "wnaf",
@@ -1704,7 +1701,6 @@ dependencies = [
  "curve25519-dalek",
  "getrandom",
  "rand_core",
- "zeroize",
 ]
 
 [[package]]
