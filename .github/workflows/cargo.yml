@@ -19,7 +19,8 @@ jobs:
         os: [ubuntu-latest]
         rust: [stable, beta, 1.89.0]
         # rcgen enables certificate-dependent tests, with each provider.
-        feature: ["aws-lc-rs,rcgen", "rust-crypto", "rust-crypto,rcgen"]
+        # Without std, dimpl is no_std; the no_std job builds that.
+        feature: ["aws-lc-rs,rcgen", "std,rust-crypto", "rust-crypto,rcgen"]
         include:
           # Building without a crypto provider only needs one check.
           - os: ubuntu-latest
@@ -59,6 +60,36 @@ jobs:
       - name: Test
         if: matrix.feature != ''
         run: cargo +${{steps.toolchain.outputs.name}} test  --no-default-features --features "${{ matrix.feature }}"
+
+  no_std:
+    strategy:
+      matrix:
+        # thumbv7em has atomic compare-and-swap, riscv32imc (ESP32-C3) has not.
+        target: [thumbv7em-none-eabi, riscv32imc-unknown-none-elf]
+        # critical-section adds CryptoProvider::install_default; "" is no crypto provider.
+        feature: ["rust-crypto", "rust-crypto,critical-section", ""]
+
+    runs-on: ubuntu-latest
+    env:
+      # A program, not a library, picks getrandom's backend and how
+      # portable-atomic gets its atomics: these stand in for it.
+      RUSTFLAGS: -D warnings --cfg getrandom_backend="custom" --cfg portable_atomic_unsafe_assume_single_core
+      CARGO_BUILD_TARGET: ${{ matrix.target }}
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@v1
+        id: toolchain
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo +${{steps.toolchain.outputs.name}} build --no-default-features -F "${{ matrix.feature }}"
+      # The lint job only sees std builds; this lints the no_std-only code.
+      - name: clippy
+        run: cargo +${{steps.toolchain.outputs.name}} clippy --no-default-features -F "${{ matrix.feature }}"
 
   snowflake:
     runs-on: ubuntu-latest
