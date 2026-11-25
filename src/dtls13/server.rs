@@ -26,11 +26,11 @@
 
 use std::collections::VecDeque;
 use std::sync::Arc;
-use std::time::Instant;
 
 use arrayvec::ArrayVec;
 use subtle::ConstantTimeEq;
 
+use crate::Instant;
 use crate::buffer::Buf;
 use crate::buffer::ToBuf;
 use crate::crypto::{ActiveKeyExchange, SrtpProfile};

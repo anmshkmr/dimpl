@@ -993,7 +993,7 @@ fn dtls12_retransmit_exponential_backoff() {
     let mut buf = vec![0u8; 2048];
     loop {
         if let Output::Timeout(t) = client.poll_output(&mut buf) {
-            timeouts.push(t);
+            timeouts.push(t.into());
             break;
         }
     }
@@ -1008,7 +1008,7 @@ fn dtls12_retransmit_exponential_backoff() {
         // Collect the next timeout
         loop {
             if let Output::Timeout(t) = client.poll_output(&mut buf) {
-                timeouts.push(t);
+                timeouts.push(t.into());
                 break;
             }
         }

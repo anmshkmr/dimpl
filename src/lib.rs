@@ -119,7 +119,7 @@
 //!                 Output::BufferTooSmall { needed } => {
 //!                     out_buf.resize(needed, 0);
 //!                 }
-//!                 Output::Timeout(t) => { next_wake = Some(t); break; }
+//!                 Output::Timeout(t) => { next_wake = Some(t.into()); break; }
 //!                 Output::Connected => {
 //!                     // DTLS established — application may start sending
 //!                 }
@@ -232,7 +232,6 @@ extern crate log;
 
 use std::fmt;
 use std::sync::Arc;
-use std::time::Instant;
 
 // Shared types used by both DTLS versions
 mod types;
@@ -252,6 +251,9 @@ use auto::ClientPending;
 
 mod auto;
 mod time_tricks;
+
+mod instant;
+pub use instant::Instant;
 
 pub(crate) mod buffer;
 mod window;
@@ -478,7 +480,12 @@ impl Dtls {
     /// During the handshake, the peer's leaf certificate is surfaced via
     /// [`Output::PeerCert`]. It is up to the application to validate that
     /// certificate according to its security policy.
-    pub fn new_12(config: Arc<Config>, certificate: DtlsCertificate, now: Instant) -> Self {
+    pub fn new_12(
+        config: Arc<Config>,
+        certificate: DtlsCertificate,
+        now: impl Into<Instant>,
+    ) -> Self {
+        let now = now.into();
         let inner = Inner::Server12(Server12::new(config, certificate, now));
         Dtls { inner: Some(inner) }
     }
@@ -493,7 +500,8 @@ impl Dtls {
     /// Panics if `config` has no PSK configured. Without PSK data the
     /// PSK suite filter would leave zero negotiable suites, so failing
     /// fast at construction is preferable to a late handshake error.
-    pub fn new_12_psk(config: Arc<Config>, now: Instant) -> Self {
+    pub fn new_12_psk(config: Arc<Config>, now: impl Into<Instant>) -> Self {
+        let now = now.into();
         assert!(
             config.psk().is_some(),
             "Dtls::new_12_psk requires a PSK configuration; \
@@ -511,7 +519,12 @@ impl Dtls {
     /// During the handshake, the peer's leaf certificate is surfaced via
     /// [`Output::PeerCert`]. It is up to the application to validate that
     /// certificate according to its security policy.
-    pub fn new_13(config: Arc<Config>, certificate: DtlsCertificate, now: Instant) -> Self {
+    pub fn new_13(
+        config: Arc<Config>,
+        certificate: DtlsCertificate,
+        now: impl Into<Instant>,
+    ) -> Self {
+        let now = now.into();
         let inner = Inner::Server13(Server13::new(config, certificate, now));
         Dtls { inner: Some(inner) }
     }
@@ -530,7 +543,12 @@ impl Dtls {
     /// and 1.3 servers and forks into the correct handshake once the
     /// server responds. If the configuration only enables PSK DTLS 1.2
     /// suites, `new_auto` delegates to the DTLS 1.2 PSK state machine.
-    pub fn new_auto(config: Arc<Config>, certificate: DtlsCertificate, now: Instant) -> Self {
+    pub fn new_auto(
+        config: Arc<Config>,
+        certificate: DtlsCertificate,
+        now: impl Into<Instant>,
+    ) -> Self {
+        let now = now.into();
         let inner = if is_dtls12_psk_only(config.as_ref()) {
             Inner::Server12(Server12::new_psk(config, now))
         } else {
@@ -819,7 +837,8 @@ impl Dtls {
     /// Supply monotonically increasing instants and poll until [`Output::Timeout`]
     /// after each mutation. See [`ConfigBuilder::handshake_timeout`] for the
     /// overall deadline and retry policy.
-    pub fn handle_timeout(&mut self, now: Instant) -> Result<(), Error> {
+    pub fn handle_timeout(&mut self, now: impl Into<Instant>) -> Result<(), Error> {
+        let now = now.into();
         match self.inner.as_mut().unwrap() {
             Inner::Client12(client) => client.handle_timeout(now),
             Inner::Server12(server) => server.handle_timeout(now),

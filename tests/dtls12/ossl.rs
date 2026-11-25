@@ -474,10 +474,10 @@ fn dtls12_ossl_client_retransmit_on_timeout() {
     client.handle_timeout(now).unwrap();
 
     // Poll to get the timeout value (no packets expected here)
-    let flight_timeout;
+    let flight_timeout: std::time::Instant;
     loop {
         if let Output::Timeout(t) = client.poll_output(&mut out_buf) {
-            flight_timeout = t;
+            flight_timeout = t.into();
             break;
         }
     }

@@ -121,7 +121,7 @@ fn example_event_loop(mut dtls: Dtls) -> Result<(), dimpl::Error> {
                 Output::BufferTooSmall { needed } => {
                     out_buf.resize(needed, 0);
                 }
-                Output::Timeout(t) => { next_wake = Some(t); break; }
+                Output::Timeout(t) => { next_wake = Some(t.into()); break; }
                 Output::Connected => {
                     // DTLS established — application may start sending
                 }

@@ -5,13 +5,13 @@
 
 use std::cmp::Ordering;
 use std::fmt;
-use std::time::Instant;
 
 use arrayvec::ArrayVec;
 use nom::IResult;
 use nom::bytes::complete::take;
 use nom::number::complete::{be_u8, be_u16};
 
+use crate::Instant;
 use crate::SeededRng;
 use crate::buffer::Buf;
 use crate::time_tricks::InstantExt;
@@ -46,9 +46,13 @@ impl Random {
 
     /// Timestamp in first 4 bytes (DTLS 1.2 style).
     pub fn new_with_time(now: Instant, rng: &mut SeededRng) -> Self {
-        let gmt_duration = now.to_unix_duration();
         // This is valid until year 2106, at which point I will be beyond caring.
-        let gmt_unix_time = gmt_duration.as_secs() as u32;
+        // Without a usable wall clock: random, as RFC 8446 (Appendix D)
+        // recommends for these bytes anyway.
+        let gmt_unix_time = match now.to_unix_duration() {
+            Some(d) => d.as_secs() as u32,
+            None => rng.random(),
+        };
 
         let random_bytes: [u8; 28] = rng.random();
 

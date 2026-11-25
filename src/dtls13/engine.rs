@@ -1,11 +1,12 @@
+use core::time::Duration;
 use std::mem;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
-use std::time::{Duration, Instant};
 
 use arrayvec::ArrayVec;
 
 use super::queue::{QueueRx, QueueTx};
+use crate::Instant;
 use crate::buffer::{Buf, BufferPool, TmpBuf};
 use crate::crypto::Aad;
 use crate::crypto::Cipher;
