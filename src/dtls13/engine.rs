@@ -202,7 +202,7 @@ enum PollOutput<'a> {
 
 impl Engine {
     pub fn new(config: Arc<Config>, certificate: DtlsCertificate) -> Self {
-        let mut rng = SeededRng::new(config.rng_seed());
+        let mut rng = SeededRng::new(&config);
 
         let timers = HandshakeTimers::new(&config, &mut rng);
 

@@ -17,7 +17,7 @@ rust-version = "1.89.0"
 default = ["std", "aws-lc-rs", "rcgen"]
 
 # The standard library. Without it, dimpl is `no_std` with `alloc`.
-std = ["rand/std", "rand/thread_rng"]
+std = []
 
 # Default crypto provider
 aws-lc-rs = ["dep:aws-lc-rs", "dep:ccm", "dep:aes", "_crypto-common", "std"]
@@ -28,6 +28,7 @@ rust-crypto = [
             "dep:p384", "dep:x25519-dalek", "dep:sha2", "dep:hmac", "dep:hkdf",
             "dep:ecdsa",
             "dep:ccm", "dep:aes",
+            "rand/sys_rng",
             "_crypto-common"
 ]
 
@@ -39,12 +40,12 @@ _crypto-common = ["dep:der", "dep:pkcs8", "dep:sec1", "dep:signature", "dep:spki
 # of crypto libraries we depend upon. If you enable rcgen, you are implicitly also compiling aws-lc-rs.
 # The self-signed certificate comes with a sha256 fingerprint that, where we use aws-lc-rs to compute it.
 # Since we are compiling aws-lc-rs anyway, enabling the feature is no extra cost.
-rcgen = ["dep:rcgen", "dep:time", "aws-lc-rs", "std"]
+rcgen = ["dep:rcgen", "dep:time", "aws-lc-rs", "std", "rand/thread_rng"]
 
 [dependencies]
 log = "0.4.29"
 nom = { version = "8", default-features = false, features = ["alloc"] }
-rand = { version = "0.10", default-features = false, features = ["alloc", "std_rng", "sys_rng"] }
+rand = { version = "0.10", default-features = false, features = ["std_rng"] }
 time = { version = "0.3", features = ["formatting"], optional = true }
 arrayvec = { version = "0.7.6", default-features = false }
 subtle = { version = "2.6", default-features = false }

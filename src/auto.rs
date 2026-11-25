@@ -92,7 +92,7 @@ impl HybridClientHello {
     /// extensions (`ec_point_formats`, `extended_master_secret`,
     /// `renegotiation_info`).
     pub fn new(config: &Arc<Config>) -> Result<Self, Error> {
-        let mut rng = SeededRng::new(config.rng_seed());
+        let mut rng = SeededRng::new(config);
         let random = Random::new(&mut rng);
 
         // Start ECDHE key exchange with the first supported group (filtered)
@@ -338,7 +338,7 @@ impl ClientPending {
     ) -> Result<Self, Error> {
         let hybrid = HybridClientHello::new(&config)?;
         let wire_packet = hybrid.wire_packet();
-        let mut rng = SeededRng::new(config.rng_seed());
+        let mut rng = SeededRng::new(&config);
         let mut timers = HandshakeTimers::new(&config, &mut rng);
         timers.begin_flight(&mut rng);
         Ok(ClientPending {
