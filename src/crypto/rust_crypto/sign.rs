@@ -1,6 +1,7 @@
 //! Signing and key loading implementations using RustCrypto.
 
-use std::str;
+use alloc::boxed::Box;
+use core::str;
 
 use der::{Decode, Encode};
 use ecdsa::{Signature, SigningKey, VerifyingKey};
@@ -25,8 +26,8 @@ enum EcdsaSigningKey {
     P384(SigningKey<NistP384>),
 }
 
-impl std::fmt::Debug for EcdsaSigningKey {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for EcdsaSigningKey {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             EcdsaSigningKey::P256(_) => f.debug_tuple("EcdsaSigningKey::P256").finish(),
             EcdsaSigningKey::P384(_) => f.debug_tuple("EcdsaSigningKey::P384").finish(),

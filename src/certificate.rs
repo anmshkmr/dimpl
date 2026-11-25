@@ -5,8 +5,8 @@
 //! key, draws the serial number, signs the certificate and hashes the fingerprint; rcgen
 //! only encodes the certificate.
 
-use std::cell::RefCell;
-use std::fmt;
+use core::cell::RefCell;
+use core::fmt;
 
 use rcgen::{CertificateParams, DistinguishedName, DnType, IsCa};
 use rcgen::{PKCS_ECDSA_P256_SHA256, PKCS_ECDSA_P384_SHA384};
@@ -45,7 +45,7 @@ impl fmt::Display for CertificateError {
     }
 }
 
-impl std::error::Error for CertificateError {}
+impl core::error::Error for CertificateError {}
 
 pub use crate::DtlsCertificate;
 

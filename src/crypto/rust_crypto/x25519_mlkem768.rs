@@ -2,7 +2,8 @@
 //!
 //! Wire format: <https://www.rfc-editor.org/rfc/rfc10024.html#section-4>.
 
-use std::fmt;
+use alloc::boxed::Box;
+use core::fmt;
 
 use ml_kem::TryKeyInit;
 use ml_kem::kem::{Decapsulate, Encapsulate};

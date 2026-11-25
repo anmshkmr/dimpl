@@ -1,4 +1,6 @@
 //! Cipher suite implementations using RustCrypto.
+use alloc::boxed::Box;
+
 use aes_gcm::aead::AeadInOut;
 use aes_gcm::aes::cipher::{BlockCipherEncrypt, KeyInit as BlockKeyInit};
 use aes_gcm::aes::{Aes128, Aes256};
@@ -20,8 +22,8 @@ enum AesGcm {
     Aes256(Box<Aes256Gcm>),
 }
 
-impl std::fmt::Debug for AesGcm {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for AesGcm {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             AesGcm::Aes128(_) => f.debug_tuple("AesGcm::Aes128").finish(),
             AesGcm::Aes256(_) => f.debug_tuple("AesGcm::Aes256").finish(),
@@ -119,8 +121,8 @@ struct ChaCha20Poly1305Cipher {
     cipher: Box<ChaCha20Poly1305Aead>,
 }
 
-impl std::fmt::Debug for ChaCha20Poly1305Cipher {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for ChaCha20Poly1305Cipher {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.debug_struct("ChaCha20Poly1305Cipher")
             .finish_non_exhaustive()
     }

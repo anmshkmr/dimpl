@@ -1,5 +1,6 @@
-use std::mem;
-use std::sync::atomic::AtomicBool;
+use alloc::vec::Vec;
+use core::mem;
+use core::sync::atomic::AtomicBool;
 
 use super::queue::{QueueRx, QueueTx};
 use crate::Instant;

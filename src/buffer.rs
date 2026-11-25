@@ -4,9 +4,10 @@
 //! with minimal allocations. The [`BufferPool`] allows reusing buffers, and [`Buf`]
 //! wraps `Vec<u8>` with convenient operations for protocol data handling.
 
-use std::collections::VecDeque;
-use std::fmt;
-use std::ops::{Deref, DerefMut};
+use alloc::collections::VecDeque;
+use alloc::vec::Vec;
+use core::fmt;
+use core::ops::{Deref, DerefMut};
 
 /// Buffer pool for reusing allocated buffers.
 ///

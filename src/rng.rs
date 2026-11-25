@@ -8,7 +8,7 @@
 //! When a seed is provided via [`Config::rng_seed`], those values come from a
 //! deterministic generator instead. This is useful for testing and debugging.
 
-use std::fmt;
+use core::fmt;
 
 use rand::rngs::StdRng;
 use rand::{RngExt, SeedableRng};
@@ -95,7 +95,7 @@ impl fmt::Debug for SeededRng {
 
 #[cfg(test)]
 mod tests {
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use core::sync::atomic::{AtomicUsize, Ordering};
 
     use super::*;
     use crate::CryptoOperation;

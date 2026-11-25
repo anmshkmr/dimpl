@@ -20,7 +20,7 @@ default = ["std", "aws-lc-rs", "rcgen"]
 std = []
 
 # Default crypto provider
-aws-lc-rs = ["dep:aws-lc-rs", "dep:ccm", "dep:aes", "_crypto-common"]
+aws-lc-rs = ["dep:aws-lc-rs", "dep:ccm", "dep:aes", "_crypto-common", "std"]
 
 # Pure Rust crypto provider
 rust-crypto = [
@@ -47,6 +47,10 @@ time = { version = "0.3", features = ["formatting"], optional = true }
 arrayvec = { version = "0.7.6", default-features = false }
 subtle = { version = "2.6", default-features = false }
 zeroize = { version = "1.9", default-features = false, features = ["alloc"] }
+
+# Without std: storage for CryptoProvider::install_default (the program
+# provides the critical-section implementation).
+critical-section = { version = "1.2", optional = true }
 
 der = { version = "0.8", default-features = false, features = ["alloc", "oid"], optional = true }
 pkcs8 = { version = "0.11", default-features = false, features = ["alloc", "pem"], optional = true }

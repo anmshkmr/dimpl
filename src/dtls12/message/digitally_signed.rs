@@ -1,8 +1,8 @@
 use super::SignatureAndHashAlgorithm;
 use crate::buffer::Buf;
+use core::ops::Range;
 use nom::number::complete::be_u16;
 use nom::{IResult, bytes::complete::take};
-use std::ops::Range;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct DigitallySigned {

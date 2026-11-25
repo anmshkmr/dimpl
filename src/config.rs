@@ -1,6 +1,7 @@
-use std::fmt;
-use std::panic::{RefUnwindSafe, UnwindSafe};
-use std::time::Duration;
+use alloc::vec::Vec;
+use core::fmt;
+use core::panic::{RefUnwindSafe, UnwindSafe};
+use core::time::Duration;
 
 use crate::crypto::{CryptoProvider, SupportedDtls12CipherSuite};
 use crate::crypto::{SupportedDtls13CipherSuite, SupportedKxGroup};
@@ -597,8 +598,8 @@ impl ConfigBuilder {
 
         let crypto_provider = crypto_provider.expect(
             "No crypto provider available. Either set one explicitly via \
-             with_crypto_provider(), install a default via CryptoProvider::install_default(), \
-             or enable the 'aws-lc-rs' or 'rust-crypto' feature.",
+             with_crypto_provider(), install a default via CryptoProvider::install_default() (without std: \
+             with the 'critical-section' feature), or enable the 'aws-lc-rs' or 'rust-crypto' feature.",
         );
 
         // Always validate the crypto provider

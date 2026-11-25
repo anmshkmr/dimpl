@@ -3,8 +3,8 @@
 //! Supports both DTLSPlaintext (epoch 0) and DTLSCiphertext (unified header)
 //! record formats per RFC 9147 Section 4.
 
-use std::fmt;
-use std::ops::Range;
+use core::fmt;
+use core::ops::Range;
 
 use crate::buffer::Buf;
 use crate::types::{ContentType, ProtocolVersion, Sequence};

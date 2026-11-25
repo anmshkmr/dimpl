@@ -12,8 +12,9 @@
 //
 // This implementation mirrors the client structure and ordering for a DTLS server.
 
-use std::collections::VecDeque;
-use std::ops::Range;
+use alloc::collections::VecDeque;
+use alloc::vec::Vec;
+use core::ops::Range;
 
 use arrayvec::ArrayVec;
 use subtle::ConstantTimeEq;

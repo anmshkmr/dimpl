@@ -1,6 +1,6 @@
 use crate::buffer::Buf;
+use core::{fmt, ops::Range};
 use nom::{IResult, bytes::complete::take, number::complete::be_u16};
-use std::{fmt, ops::Range};
 
 #[derive(Debug, PartialEq, Eq, Default)]
 pub struct Extension {

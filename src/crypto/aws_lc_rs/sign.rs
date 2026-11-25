@@ -1,6 +1,6 @@
 //! Signing and key loading implementations using aws-lc-rs.
 
-use std::str;
+use core::str;
 
 use aws_lc_rs::signature::ECDSA_P384_SHA384_ASN1_SIGNING;
 use aws_lc_rs::signature::KeyPair;
@@ -25,8 +25,8 @@ struct EcdsaSigningKey {
     signing_algorithm: &'static EcdsaSigningAlgorithm,
 }
 
-impl std::fmt::Debug for EcdsaSigningKey {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Debug for EcdsaSigningKey {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.debug_struct("EcdsaSigningKey")
             .field("signing_algorithm", &self.signing_algorithm)
             .finish()

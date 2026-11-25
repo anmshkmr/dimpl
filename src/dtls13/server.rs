@@ -24,7 +24,9 @@
 //
 // This implementation is a Sans-IO DTLS 1.3 server.
 
-use std::collections::VecDeque;
+use alloc::boxed::Box;
+use alloc::collections::VecDeque;
+use alloc::vec::Vec;
 
 use arrayvec::ArrayVec;
 use subtle::ConstantTimeEq;
@@ -1331,7 +1333,7 @@ fn handshake_create_server_hello(
     random: Random,
     client_session_id: SessionId,
     selected_group: NamedGroup,
-    pub_key_range: std::ops::Range<usize>,
+    pub_key_range: core::ops::Range<usize>,
     extension_data: &Buf,
 ) -> Result<(), Error> {
     // unwrap: cipher_suite is set by AwaitClientHello

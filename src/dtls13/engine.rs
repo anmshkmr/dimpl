@@ -1,6 +1,8 @@
+use alloc::boxed::Box;
+use alloc::vec::Vec;
+use core::mem;
+use core::sync::atomic::AtomicBool;
 use core::time::Duration;
-use std::mem;
-use std::sync::atomic::AtomicBool;
 
 use arrayvec::ArrayVec;
 
@@ -528,7 +530,7 @@ impl Engine {
                                 .try_push((seq.epoch as u64, seq.sequence_number));
                         }
                     }
-                    let replaced = std::mem::replace(&mut self.queue_rx[index], incoming);
+                    let replaced = core::mem::replace(&mut self.queue_rx[index], incoming);
                     self.recycle_incoming(replaced);
                 } else {
                     self.recycle_incoming(incoming);

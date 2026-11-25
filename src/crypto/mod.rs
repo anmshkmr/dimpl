@@ -1,6 +1,6 @@
 //! Cryptographic primitives and helpers used by the DTLS engine.
 
-use std::ops::Deref;
+use core::ops::Deref;
 
 // Internal module imports
 mod keying;

@@ -4,6 +4,9 @@
 //! This module provides generic implementations so that crypto backends only
 //! need to implement [`HmacProvider`] — no separate PRF or HKDF providers.
 
+use alloc::vec;
+use alloc::vec::Vec;
+
 use crate::CryptoError;
 use crate::buffer::Buf;
 use crate::types::HashAlgorithm;

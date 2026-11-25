@@ -3,9 +3,9 @@
 //! These wrappers ensure that debug output only shows metadata,
 //! not potentially sensitive payload data.
 
-use std::collections::VecDeque;
-use std::fmt;
-use std::ops::{Deref, DerefMut};
+use alloc::collections::VecDeque;
+use core::fmt;
+use core::ops::{Deref, DerefMut};
 
 use crate::buffer::Buf;
 use crate::dtls12::incoming::Incoming;

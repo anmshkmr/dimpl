@@ -1,11 +1,11 @@
 use super::KeyExchangeAlgorithm;
 use super::{CurveType, NamedGroup};
 use crate::buffer::Buf;
+use core::ops::Range;
 use nom::bytes::complete::take;
 use nom::error::Error;
 use nom::number::complete::be_u8;
 use nom::{Err, IResult};
-use std::ops::Range;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct ClientKeyExchange {

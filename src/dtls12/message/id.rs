@@ -1,9 +1,9 @@
+use core::fmt;
+use core::ops::Deref;
 use nom::bytes::complete::take;
 use nom::error::{Error, ErrorKind};
 use nom::number::complete::be_u8;
 use nom::{Err, IResult};
-use std::fmt;
-use std::ops::Deref;
 
 pub struct InvalidLength(&'static str, IdType, usize);
 
@@ -13,7 +13,7 @@ impl fmt::Debug for InvalidLength {
     }
 }
 
-impl std::error::Error for InvalidLength {}
+impl core::error::Error for InvalidLength {}
 
 impl fmt::Display for InvalidLength {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

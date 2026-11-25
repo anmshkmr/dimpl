@@ -14,7 +14,7 @@
 //! ## Non‑goals
 //! - **DTLS 1.0**
 //! - **Async** (the crate is Sans‑IO and event‑loop agnostic)
-//! - **no_std** (at least not without allocation)
+//! - **no_std** without `alloc` (with `alloc`, see [no_std](#no_std))
 //! - **RSA**
 //! - **DHE**
 //!
@@ -205,6 +205,25 @@
 //! dtls.set_active(true); // client role
 //! ```
 //!
+//! ### no_std
+//! Without the default `std` feature, dimpl is `no_std` with `alloc`. It builds for bare-metal targets
+//! such as `thumbv7em-none-eabi` and `riscv32imc-unknown-none-elf` with the `rust-crypto` provider
+//! (`aws-lc-rs` and `rcgen` need `std`).
+//! So `default-features = false` is a `no_std` build: add the `std` feature to keep the standard
+//! library (e.g. `features = ["std", "rust-crypto"]`).
+//! - **Time**: make [`Instant`] values from your own monotonic clock with `Instant::from_micros`. With
+//!   `std`, they convert to and from `std::time::Instant`.
+//! - **Randomness**: the `rust-crypto` provider gets random bytes through `getrandom`. On bare metal,
+//!   the program supplies getrandom's custom backend (e.g. a hardware RNG).
+//! - **`Arc`**: [`Arc`] is the standard `Arc` wherever the target has atomic compare-and-swap. On
+//!   targets without it (e.g. riscv32imc, thumbv6m) it is `portable-atomic-util`'s, and the program
+//!   picks how `portable-atomic` gets its atomics. That `Arc` doesn't coerce to `Arc<dyn Trait>` by
+//!   itself: make a PSK resolver with `Arc::from(Box::new(r) as Box<dyn PskResolver>)`.
+//! - **Default provider**: `CryptoProvider::install_default` needs the `critical-section` feature
+//!   (and an implementation from the program). Otherwise, pass the provider to
+//!   `ConfigBuilder::with_crypto_provider`, or rely on the compiled-in `rust-crypto` one.
+//! - **DTLS 1.2**: without a wall clock, the `gmt_unix_time` bytes of the hello random are random.
+//!
 //! ### MSRV
 //! Rust 1.85.0
 //!
@@ -225,6 +244,7 @@
 //! [RFC 7714]: https://www.rfc-editor.org/rfc/rfc7714
 //! [RFC 7627]: https://www.rfc-editor.org/rfc/rfc7627
 //!
+#![cfg_attr(not(feature = "std"), no_std)]
 #![forbid(unsafe_code)]
 #![warn(clippy::all)]
 #![allow(unknown_lints)]
@@ -235,7 +255,8 @@ extern crate alloc;
 #[macro_use]
 extern crate log;
 
-use std::fmt;
+use alloc::vec::Vec;
+use core::fmt;
 
 // Shared types used by both DTLS versions
 mod types;
@@ -254,6 +275,7 @@ use dtls13::{Client as Client13, Server as Server13};
 use auto::ClientPending;
 
 mod auto;
+#[cfg(feature = "std")]
 mod time_tricks;
 
 mod instant;
