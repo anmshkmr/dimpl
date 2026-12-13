@@ -100,7 +100,9 @@ impl HybridClientHello {
             CryptoError::NoSupportedKeyExchangeGroups,
         ))?;
         let kx_buf = Buf::new();
-        let key_exchange = group.start_exchange(kx_buf).map_err(Error::CryptoError)?;
+        let key_exchange = group
+            .start_exchange_with_rng(kx_buf, config.crypto_provider().secure_random)
+            .map_err(Error::CryptoError)?;
 
         // cipher_suites: 1.3 suites first, then non-PSK DTLS 1.2 suites.
         // The DTLS 1.2 fallback (`Client12::new_from_hybrid`) is

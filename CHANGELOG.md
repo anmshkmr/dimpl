@@ -3,6 +3,7 @@
   * Support no_std with alloc; new default `std` feature, so `default-features = false` is no_std (breaking) #216
   * Use a dimpl-owned `Instant`; `Output::Timeout` yields it, `.into()` for `std::time::Instant` (breaking) #216
   * Seed dimpl's protocol randomness from the crypto provider's `secure_random` #216
+  * Generate key exchange keys from the crypto provider's `secure_random` (RustCrypto); new provided `SupportedKxGroup::start_exchange_with_rng` #216
   * Configure SRTP profiles with server preference order for DTLS 1.2/1.3 (breaking) #215
   * Add ECDHE_PSK_CHACHA20_POLY1305_SHA256 for DTLS 1.2 #207
   * Reject unsupported curves and unoffered groups in DTLS 1.2 key exchange #207
