@@ -309,6 +309,23 @@ pub trait SupportedKxGroup: CryptoSafe {
     ) -> Result<(), CryptoError> {
         Err(CryptoError::UnsupportedKeyExchangeGroup(self.name()))
     }
+
+    /// Start a new key exchange, drawing the ephemeral keypair's randomness
+    /// from `rng`. dimpl passes the provider's
+    /// [`secure_random`](CryptoProvider::secure_random), so a caller that
+    /// supplies its own randomness there gets it in the key exchange too.
+    ///
+    /// The default ignores `rng` and calls
+    /// [`start_exchange`](Self::start_exchange), for backends that always use
+    /// their own randomness.
+    fn start_exchange_with_rng(
+        &self,
+        buf: Buf,
+        rng: &dyn SecureRandom,
+    ) -> Result<Box<dyn ActiveKeyExchange>, CryptoError> {
+        let _ = rng;
+        self.start_exchange(buf)
+    }
 }
 
 /// Signature verification against certificates.
