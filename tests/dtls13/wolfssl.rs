@@ -43,7 +43,7 @@ fn drain_dimpl_outputs(endpoint: &mut Dtls) -> DrainedOutputs {
             }
             Output::ApplicationData(data) => result.app_data.push(data.to_vec()),
             Output::Timeout(t) => {
-                result.timeout = Some(t);
+                result.timeout = Some(t.into());
                 break;
             }
             _ => {}
