@@ -17,7 +17,13 @@ rust-version = "1.89.0"
 default = ["std", "aws-lc-rs", "rcgen"]
 
 # The standard library. Without it, dimpl is `no_std` with `alloc`.
-std = []
+# With it, the RustCrypto curves keep their default precomputed tables (faster, but larger
+# code: a no_std build for a microcontroller can do without them).
+std = [
+    "x25519-dalek?/precomputed-tables",
+    "p256?/std", "p256?/precomputed-tables",
+    "p384?/std", "p384?/precomputed-tables",
+]
 
 # Default crypto provider
 aws-lc-rs = ["dep:aws-lc-rs", "dep:ccm", "dep:aes", "_crypto-common", "std"]
@@ -74,7 +80,7 @@ chacha20poly1305 = { version = "0.11", default-features = false, features = ["al
 chacha20 = { version = "0.10", default-features = false, optional = true }
 ccm = { version = "0.6", default-features = false, optional = true }
 aes = { version = "0.9", default-features = false, optional = true }
-x25519-dalek = { version = "3", default-features = false, features = ["getrandom", "static_secrets"], optional = true }
+x25519-dalek = { version = "3", default-features = false, features = ["getrandom", "static_secrets", "zeroize"], optional = true }
 ml-kem = { version = "0.3.4", default-features = false, features = ["getrandom", "zeroize"], optional = true }
 
 # certificate generation
