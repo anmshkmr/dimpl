@@ -275,8 +275,7 @@ impl TryCryptoRng for Rng<'_> {}
 /// `black_box` keeps the compiler from dropping a wipe of a buffer that
 /// isn't read again).
 fn zeroize_bytes(bytes: &mut [u8]) {
-    bytes.fill(0);
-    core::hint::black_box(bytes);
+    zeroize::Zeroize::zeroize(bytes);
 }
 
 /// Static instances of supported key exchange groups.

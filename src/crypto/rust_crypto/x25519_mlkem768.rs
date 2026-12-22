@@ -7,13 +7,15 @@ use core::fmt;
 
 use ml_kem::TryKeyInit;
 use ml_kem::kem::{Decapsulate, Encapsulate};
-use ml_kem::{Ciphertext, DecapsulationKey768, EncapsulationKey768, Kem, KeyExport, MlKem768};
+use ml_kem::{Ciphertext, DecapsulationKey768, EncapsulationKey768, KeyExport, MlKem768};
 
-use x25519_dalek::{EphemeralSecret, PublicKey, SharedSecret};
+use x25519_dalek::{PublicKey, SharedSecret, StaticSecret};
+use zeroize::Zeroize;
 
+use super::random::SECURE_RANDOM;
 use crate::CryptoError;
 use crate::buffer::Buf;
-use crate::crypto::{ActiveKeyExchange, SupportedKxGroup};
+use crate::crypto::{ActiveKeyExchange, SecureRandom, SupportedKxGroup};
 use crate::types::NamedGroup;
 
 const ENCAPSULATION_KEY_LEN: usize = 1184;
@@ -26,7 +28,9 @@ pub struct X25519MlKem768;
 
 struct HybridKeyExchange {
     decapsulation_key: DecapsulationKey768,
-    secret: EphemeralSecret,
+    // A `StaticSecret` only so it can be made from bytes drawn from the
+    // provider's `SecureRandom`; it is still used for one exchange.
+    secret: StaticSecret,
     public_key: Buf,
 }
 
@@ -35,12 +39,26 @@ impl SupportedKxGroup for X25519MlKem768 {
         NamedGroup::X25519MLKEM768
     }
 
-    fn start_exchange(&self, mut buf: Buf) -> Result<Box<dyn ActiveKeyExchange>, CryptoError> {
-        let (decapsulation_key, encapsulation_key) = MlKem768::generate_keypair();
-        let secret = EphemeralSecret::random();
+    fn start_exchange(&self, buf: Buf) -> Result<Box<dyn ActiveKeyExchange>, CryptoError> {
+        self.start_exchange_with_rng(buf, &SECURE_RANDOM)
+    }
+
+    fn start_exchange_with_rng(
+        &self,
+        mut buf: Buf,
+        rng: &dyn SecureRandom,
+    ) -> Result<Box<dyn ActiveKeyExchange>, CryptoError> {
+        let mut seed = [0u8; 64];
+        rng.fill(&mut seed)?;
+        let decapsulation_key = DecapsulationKey768::from_seed(seed.into());
+        seed.zeroize();
+        let mut bytes = [0u8; X25519_LEN];
+        rng.fill(&mut bytes)?;
+        let secret = StaticSecret::from(bytes);
+        bytes.zeroize();
         let public_key = PublicKey::from(&secret);
         buf.clear();
-        buf.extend_from_slice(encapsulation_key.to_bytes().as_slice());
+        buf.extend_from_slice(decapsulation_key.encapsulation_key().to_bytes().as_slice());
         buf.extend_from_slice(public_key.as_bytes());
         Ok(Box::new(HybridKeyExchange {
             decapsulation_key,
@@ -62,9 +80,9 @@ impl SupportedKxGroup for X25519MlKem768 {
 
         let encapsulation_key = EncapsulationKey768::new_from_slice(kem_key)
             .map_err(|_| CryptoError::InvalidPublicKey(self.name()))?;
-        let secret = EphemeralSecret::random();
+        let secret = StaticSecret::random();
         let x25519_public = PublicKey::from(&secret);
-        let x25519_secret = complete_x25519(secret, x25519_key)?;
+        let x25519_secret = complete_x25519(&secret, x25519_key)?;
         let (ciphertext, kem_secret) = encapsulation_key.encapsulate();
 
         public_key.clear();
@@ -89,7 +107,7 @@ impl ActiveKeyExchange for HybridKeyExchange {
         let (ciphertext, x25519_key) = peer_pub.split_at(CIPHERTEXT_LEN);
         let ciphertext = Ciphertext::<MlKem768>::try_from(ciphertext)
             .map_err(|_| CryptoError::InvalidPublicKey(self.group()))?;
-        let x25519_secret = complete_x25519(self.secret, x25519_key)?;
+        let x25519_secret = complete_x25519(&self.secret, x25519_key)?;
         let kem_secret = self.decapsulation_key.decapsulate(&ciphertext);
         out.clear();
         out.extend_from_slice(kem_secret.as_slice());
@@ -102,7 +120,7 @@ impl ActiveKeyExchange for HybridKeyExchange {
     }
 }
 
-fn complete_x25519(secret: EphemeralSecret, peer_pub: &[u8]) -> Result<SharedSecret, CryptoError> {
+fn complete_x25519(secret: &StaticSecret, peer_pub: &[u8]) -> Result<SharedSecret, CryptoError> {
     let bytes: [u8; X25519_LEN] = peer_pub
         .try_into()
         .map_err(|_| CryptoError::InvalidPublicKey(NamedGroup::X25519MLKEM768))?;
@@ -123,6 +141,8 @@ impl fmt::Debug for HybridKeyExchange {
 
 #[cfg(test)]
 mod tests {
+    use ml_kem::Kem;
+
     use super::*;
 
     fn server_exchange(peer: &[u8]) -> Result<(Buf, Buf), CryptoError> {
@@ -147,13 +167,13 @@ mod tests {
 
         // Independently construct a client to verify the component order on the wire.
         let (dk, ek) = MlKem768::generate_keypair();
-        let secret = EphemeralSecret::random();
+        let secret = StaticSecret::random();
         let mut share = ek.to_bytes().as_slice().to_vec();
         share.extend_from_slice(PublicKey::from(&secret).as_bytes());
         let (server_public, server_secret) = server_exchange(&share).expect("server");
         let ct = Ciphertext::<MlKem768>::try_from(&server_public[..1088]).expect("ciphertext");
         let kem_secret = dk.decapsulate(&ct);
-        let ec_secret = complete_x25519(secret, &server_public[1088..]).expect("X25519");
+        let ec_secret = complete_x25519(&secret, &server_public[1088..]).expect("X25519");
         assert_eq!(&server_secret[..32], kem_secret.as_slice());
         assert_eq!(&server_secret[32..], ec_secret.as_bytes());
     }
